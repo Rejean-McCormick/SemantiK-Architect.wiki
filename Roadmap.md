@@ -1,38 +1,41 @@
-# Roadmap.md — SemantiK Architect
+# Roadmap — SemantiK Architect
 
-> Formerly “Abstract Wiki Architect”. SemantiK Architect is not affiliated with WMF/Abstract Wiki.
+> Formerly “Abstract Wiki Architect”. SemantiK Architect is **independent** and **not affiliated with WMF / Abstract Wiki**.
 
 ## Guiding principles
-- **Deterministic builds by default** (no automated LLM calls during the normal build sequence). :contentReference[oaicite:0]{index=0}
-- **Human-in-the-loop** for complex grammar repairs; AI tools (if enabled) are interactive, not “fire-and-pray” build hooks. :contentReference[oaicite:1]{index=1}
-- **Quality is enforceable** via Gold Standard + Judge thresholding. :contentReference[oaicite:2]{index=2}
+- **Deterministic by default**: normal builds and runtime operation do not rely on automated LLM calls.
+- **Human-in-the-loop for hard repairs**: any AI assistance (if enabled) is interactive and reviewable, not an unattended build hook.
+- **Quality is enforceable**: improvements must be measurable and protected against regressions (Gold Standard + gating).
 
 ---
 
 ## Near-term (Wiki v1 scope)
+
 ### 1) Product clarity + documentation stabilization
 - Publish the **short GitHub Wiki** (Home, Positioning, How it Works, Quality, Using, Dev Notes, Project).
-- Align wording across docs on AI usage and build determinism (remove contradictions). :contentReference[oaicite:3]{index=3}
-- Normalize naming (“SemantiK Architect”) across UI/docs/repo.
+- Align wording across pages on AI usage and determinism (remove contradictions, mark “target contract” vs “current behavior”).
+- Normalize naming (“SemantiK Architect”) across UI/docs/repo, and clearly label legacy repo paths/names where they still exist.
 
 ### 2) Language onboarding (reliable first pass)
-- Make “Add a language” consistently result in a **runnable** language (minimum lexicon seed + matrix detection).
-- Keep **Everything Matrix** as the single discovery/health registry that drives build strategy. :contentReference[oaicite:4]{index=4}
+- Make “Add a language” consistently result in a **runnable** language (minimum lexicon seed + basic grammar selection).
+- Keep the **Everything Matrix** as the single discovery/health registry that drives the language strategy (tier selection, readiness signals).
 
 ### 3) Verifiability baseline
-- Ensure **Gold Standard** dataset is in place and Judge gating is stable (target threshold behavior is documented). :contentReference[oaicite:5]{index=5}
-- Keep UD export usable as a validation surface where applicable.
+- Establish a **Gold Standard** set for high-signal sentence types and keep gating behavior stable and documented.
+- Keep **UD export** usable as a validation surface where applicable.
 
 ---
 
 ## Execution order (implementation roadmap, simplified)
-1. **Foundation**: config cleanup + topology weights file. :contentReference[oaicite:6]{index=6}  
-2. **Deterministic adapters**: Ninai adapter + UD mapping. :contentReference[oaicite:7]{index=7}  
-3. **Core logic**: weighted factory + session context hooks. :contentReference[oaicite:8]{index=8}  
-4. **Optional AI services**: frozen prompts + Judge improvements (kept out of the default build path). :contentReference[oaicite:9]{index=9}  
-5. **Integration**: wire middleware + finalize orchestration. :contentReference[oaicite:10]{index=10}  
+1. **Foundation**: naming cleanup, configuration cleanup, and a clear “language strategy” registry model.
+2. **Deterministic adapters**: stable input adapters (Frames + Ninai) and stable validation/export surfaces (e.g., UD).
+3. **Core generation coverage**: ensure Tier 3/fallback coverage is reliable; integrate tier selection cleanly.
+4. **Context support**: enable multi-sentence coherence in a controlled, testable way.
+5. **Optional AI tools**: keep AI-assisted workflows out of the default build path; improve evaluation tooling and developer experience.
 
 ---
 
 ## Later (v2 — explicitly out of “simple wiki” scope)
-- **Learned micro-planning**: optional pre-render rewriting for style variation (“formal”, synonym choices) before deterministic rendering. :contentReference[oaicite:11]{index=11}
+- **Learned micro-planning**: optional pre-render rewriting for style variation (tone, synonym choice) before deterministic rendering.
+- **Richer discourse planning**: broader context control beyond basic reference/pronouns.
+- **Expanded validation**: broader gold standards, stronger automated regression analysis, and clearer quality dashboards.

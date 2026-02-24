@@ -1,89 +1,90 @@
 # Glossary (SemantiK Architect)
 
-> **Naming note:** *SemantiK Architect* is the current name of the project (formerly **Abstract Wiki Architect**). The terms below keep the original vocabulary where it’s still useful.
+> **Naming note:** *SemantiK Architect* is the current name of the project (formerly **Abstract Wiki Architect** in earlier docs and some filenames).
+>
+> **Independence note:** SemantiK Architect is **not affiliated with** or developed in collaboration with **WMF / Abstract Wikipedia / Abstract Wiki**.
 
 ---
 
-## Project + ecosystem terms
+## Project + related tools (boundaries)
 
-* **SemantiK Architect**: A hybrid natural-language generation (NLG) engine that turns structured meaning into multilingual text, with strong emphasis on scalable language coverage (including long-tail languages).
-* **Abstract Wiki Architect (legacy name)**: Former name used throughout the v2 docs and code comments.
-* **GF (Grammatical Framework)**: The grammar formalism/toolchain used to define abstract + concrete grammars and compile them into a runtime binary.
-* **RGL (Resource Grammar Library)**: GF’s standard library implementing morphology and syntax for ~40 languages; used as the “High Road” source. 
-* **UD (Universal Dependencies)**: A dependency-grammar standard used here primarily as an evaluation/export target (via CoNLL-U). 
-* **Ninai Protocol**: An external meaning-representation format (“abstract notation used … to represent meaning”) that SemantiK Architect can accept as input. 
+- **SemantiK Architect**: A multilingual **renderer** that turns structured meaning into readable natural-language text, designed to scale across high-resource and long-tail languages.
+- **Abstract Wiki Architect (legacy name)**: Former project name that may still appear in v2 docs, historical notes, and some repo artifacts.
+- **GF (Grammatical Framework)**: A grammar formalism/toolchain used (where available) to define and run high-quality grammars.
+- **RGL (Resource Grammar Library)**: GF’s standard library for morphology/syntax in a set of languages; often the basis of the “high-quality” path when applicable.
+- **UD (Universal Dependencies)**: A dependency-grammar standard used here mainly as a **validation/evaluation view** (often via CoNLL-U export).
+- **Ninai (meaning representation)**: A recursive, constructor-tree style meaning representation that SemantiK Architect can accept (typically via an adapter/bridge).
+- **Udiron / weighted-topology approach**: A coverage-oriented strategy that uses configurable ordering/topology rules to scale to many languages when full expert grammars are not available.
 
 ---
 
 ## Meaning representations (inputs)
 
-* **Semantic Frame**: A language-agnostic JSON object representing intent (e.g., `BioFrame`, `EventFrame`) and used as a stable API input. 
-* **BioFrame / EventFrame**: Concrete frame “shapes” (types) of semantic frames used by the strict/production input path. 
-* **UniversalNode**: A recursive input form (prototype/experimental path) associated with Ninai-style JSON trees. 
-* **NinaiAdapter**: The bridge that walks a Ninai recursive JSON object tree and converts it into the engine’s internal representation. 
+- **Semantic Frame (Frame)**: A language-agnostic, usually flat JSON object expressing intent (e.g., “bio”, “event”) meant to be stable and easy to validate.
+- **BioFrame / EventFrame**: Concrete frame “shapes” (types) used by the strict/production input path.
+- **Recursive meaning tree**: A nested, tree-shaped input form (often Ninai-style) used for richer meaning composition and prototyping.
+- **Adapter / Bridge**: A component that converts an external meaning format (e.g., Ninai-style trees) into the renderer’s internal representation.
 
 ---
 
-## Core GF / linguistics concepts
+## Core generation concepts
 
-* **Abstract Syntax**: The language-independent “skeleton” defining *what* can be expressed. 
-* **Concrete Syntax**: A language-specific implementation defining *how* to express it in a given language. 
-* **Linearization**: Turning a tree (abstract syntax) into a flat text string (concrete output) at runtime. 
-* **Morphology**: Word-internal structure/inflection (e.g., plurals, tense); handled richly by RGL (Tier 1) and more simply in Tier 3. 
+- **Lexicon**: Vocabulary entries (words/lemmas + properties) used during realization.
+- **Grammar**: Rules that handle morphology (inflection) and syntax/word order.
+- **Renderer**: The “assembly” layer that maps meaning to a sentence plan and realizes it into output text (and optional validation views).
+- **Context**: Discourse/session state used to keep multi-sentence generation coherent (e.g., reference, repetition, pronouns). Implementation details may vary.
+
+---
+
+## GF / linguistics terms (only when relevant)
+
+- **Abstract syntax**: Language-independent structures defining *what* can be expressed.
+- **Concrete syntax**: Language-specific rules defining *how* to express it in a given language.
+- **Linearization**: Turning an abstract structure/tree into a final surface string.
+- **Morphology**: Word-level inflection (plural, tense, case, agreement, etc.).
 
 ---
 
 ## Language coverage strategy
 
-* **Tier 1 (“High Road”)**: Mature languages backed by RGL; highest quality. 
-* **Tier 3 (“Factory”)**: Auto-generated “pidgin” grammars that prioritize availability over linguistic completeness. 
-* **Hybrid Factory**: The overall strategy combining Tier 1 (expert/RGL) and Tier 3 (auto-generated) to reach full language coverage. 
-* **Weighted Topology**: The Tier 3 mechanism that uses configurable weights (rather than hardcoded templates) to decide word order (e.g., SVO/SOV). 
+- **Tier 1 (High quality)**: Uses strong, mature grammar resources (often GF/RGL-class) for best grammatical correctness.
+- **Tier 2 (Manual overrides)**: Targeted language-specific improvements/overrides layered on top of other tiers.
+- **Tier 3 (Factory / Safe Mode)**: Coverage-first grammars driven by configurable topology/ordering so a language is available quickly, even if nuance is limited.
+- **Weighted topology**: A Tier 3 mechanism that uses configurable weights/rules to decide ordering (e.g., SVO/SOV tendencies) rather than hardcoded templates.
 
 ---
 
-## Build + runtime artifacts
+## Build/runtime and configuration terms
 
-* **Everything Matrix**: A dynamic registry (`everything_matrix.json`) tracking maturity/build status per language; replaces static configuration by scanning the filesystem. 
-* **Two-Phase Build**: Build strategy that (1) verifies languages into temporary objects, then (2) links them into one final binary—avoiding the “Last Man Standing” overwrite bug. 
-* **PGF (Portable Grammar Format)**: The compiled GF binary format loaded by the API (e.g., `gf/AbstractWiki.pgf`). 
+- **Everything Matrix**: A computed registry of what exists per language (assets, maturity signals, runnable status) used to avoid hardcoded language lists.
+- **Two-phase build (concept)**: A build strategy that verifies components first and then links/aggregates them, to avoid partial overwrites and “last one wins” behavior.
+- **PGF (Portable Grammar Format)**: The compiled GF artifact loaded at runtime. Filenames may still include legacy naming in some repos.
 
 ---
 
 ## Outputs + evaluation
 
-* **Text output**: The default output port (surface string). 
-* **CoNLL-U output**: Optional output format for UD-style dependency representation. 
-* **Construction-Time Tagging**: Idea that because the system constructs the sentence, it can map internal constructors to UD tags reliably for evaluation/export. 
-* **Gold Standard**: A curated set of verified intent/text pairs used to validate quality across languages. 
-* **Judge (Agent)**: QA agent that compares engine output against Gold Standard data and can auto-file GitHub issues when quality drops. 
+- **Text output**: The default natural-language surface string.
+- **CoNLL-U output**: Optional export of a UD-style dependency representation for validation/evaluation.
+- **Gold Standard**: A curated set of reference examples used to track quality over time.
+- **Judge**: An automated evaluator that compares output against Gold Standard data and flags regressions (optionally integrated with CI and issue tracking, depending on setup).
 
 ---
 
 ## Data organization
 
-* **Domain Sharding**: Splitting vocabulary into smaller topic files (e.g., `science.json`, `people.json`) to load only what’s needed. 
-* **Wikidata QID mapping**: Lexicon alignment approach that maps entries to Wikidata identifiers for semantic grounding. 
+- **Domain sharding**: Splitting vocabulary into topic-focused files (e.g., `core`, `people`, `science`) so systems can load what they need.
+- **Wikidata QID mapping**: Grounding lexicon entries to stable identifiers when available, to keep meaning aligned across languages.
 
 ---
 
-## Software architecture + orchestration terms
+## Software architecture terms (lightweight)
 
-* **Hexagonal Architecture (Ports & Adapters)**: Pattern used to isolate core domain logic from infrastructure (APIs, storage, etc.). 
-* **Saga Pattern**: A way to coordinate long-running, multi-step processes (used implicitly for async/hot-reload flows). 
-
----
-
-## Context + discourse
-
-* **Context (Session State)**: The “memory” layer that stores session state (via Redis) to support multi-sentence discourse behavior. 
-* **Discourse Planner**: Component that consults session state to make discourse decisions. 
-* **Pronominalization**: Replacing repeated entity mentions with pronouns when context indicates it’s appropriate. 
+- **Ports & adapters (hexagonal architecture)**: A structuring approach that separates core generation logic from infrastructure (APIs, storage, tooling).
 
 ---
 
-## AI automation terms (project-specific)
+## Automation / agent terms (status may vary)
 
-* **Architect (Agent)**: Agent that generates/repairs GF code when builds fail or languages are missing/invalid. 
-* **Surgeon (Agent)**: Auxiliary agent category referenced in configuration alongside Architect. 
-* **Frozen System Prompt**: A fixed prompt source used to keep agent output deterministic and “non-chatty.” 
+- **Automation agent (e.g., “Architect”, “Surgeon”)**: Names used for optional tooling intended to assist with authoring/repairing data or grammars. These are **not required** for the core deterministic generation path, and whether they are active depends on the project’s current workflow.
+- **Frozen system prompt**: A fixed prompt template concept used to keep automated outputs consistent when agents are used.
