@@ -1,36 +1,44 @@
 # SemantiK Architect
 
-## Start here
+## Start
 - [[Home]]
-- [[What SemantiK Architect Is|What-SemantiK-Architect-Is]]
-- [[Positioning: Ninai, Udiron, GF, UD (No WMF/AW Affiliation)|Positioning-Ninai-Udiron-GF-UD-No-WMF-AW-Affiliation]]
+- [[Product Scope|Product-Scope]]
+- [[Implementation Status|Implementation-Status]]
 
-## How it works
-- [[Conceptual Flow: Meaning → Text|Conceptual-Flow-Meaning-to-Text]]
+## Core model
+- [[Architecture]]
+- [[Canonical Semantic Model|Canonical-Semantic-Model]]
+- [[Communication Request|Communication-Request]]
+- [[Communication Planning|Communication-Planning]]
+- [[Language Planning|Language-Planning]]
 - [[Lexicon]]
-- [[Grammar]]
-- [[Renderer]]
-- [[Context]]
-- [[Language Coverage Strategy (Tiers)|Language-Coverage-Strategy-Tiers]]
 
-## Quality
-- [[Correctness & Verifiability (Gold Standards, UD Export, Judge)|Correctness-and-Verifiability-Gold-Standards-UD-Export-Judge]]
+## Grammar & languages
+- [[SA ↔ GF Contract|SA-GF-Contract]]
+- [[GF Ecosystem|GF-Ecosystem]]
+- [[RuntimeSets]]
+- [[Language Profiles & Conformance|Language-Profiles-and-Conformance]]
+- [[Add a Language|Add-a-Language]]
 
-## Using SemantiK Architect
-- [[Inputs: Frames|Inputs-Frames]]
-- [[Inputs: Ninai|Inputs-Ninai]]
-- [[Outputs: Text|Outputs-Text]]
-- [[Outputs: UD|Outputs-UD]]
-- [[Add a Language (High Level)|Add-a-Language-High-Level]]
-- [[Improve a Language (High Level)|Improve-a-Language-High-Level]]
+## Correctness
+- [[Correctness & Faithfulness|Correctness-and-Faithfulness]]
+- [[Errors & Troubleshooting|Errors-and-Troubleshooting]]
+- [[Development Guardrails|Development-Guardrails]]
 
-## Developer notes
-- [[Setup]]
-- [[API Overview|API-Overview]]
-- [[Repo Map|Repo-Map]]
+## Use SA
+- [[Setup & Quickstart|Setup-and-Quickstart]]
+- [[API, SDK & CLI|API-SDK-CLI]]
+- [[HTTP API|HTTP-API]]
+- [[Examples]]
+
+## Ecosystem
+- [[Integrations]]
+- [[Translation & Multilingual Use|Translation-and-Multilingual-Use]]
 
 ## Project
+- [[Repository Map|Repository-Map]]
+- [[Operations & Release|Operations-and-Release]]
 - [[Decisions]]
 - [[Roadmap]]
-- [[Changelog]]
 - [[Glossary]]
+- [[Changelog]]

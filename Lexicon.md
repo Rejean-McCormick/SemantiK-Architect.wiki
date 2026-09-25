@@ -1,31 +1,57 @@
-# 5. Lexicon
+# Lexicon
 
-## What the Lexicon is
+Lexical resolution is split into two phases because construction choice may depend on lexical properties, while morphology remains GF's responsibility.
 
-The Lexicon is SemantiK Architect’s **vocabulary layer**: the words (and key linguistic properties) the system needs to express meaning in a specific language. It is designed to support **300+ languages** without becoming a single unmaintainable dictionary. 
+## Phase A — lexical knowledge preflight
 
-## Core principles
+Before final language planning, SA may resolve:
 
-* **Grounded meaning:** entries are traced back to **Wikidata QIDs** so terms stay anchored to stable identifiers (provenance + alignment). 
-* **Usage-based sharding:** vocabulary is split into **domain shards** so the engine can load only what it needs for the current context (instead of loading “everything”). 
-* **Strict validation:** every entry must follow a schema so generation doesn’t fail because a required property (e.g., grammatical gender) is missing. 
+- candidate lexical sense IDs;
+- lexical category;
+- valency/argument structure;
+- grammatical gender/class;
+- governed complement/adposition information;
+- countability/classifier metadata;
+- register/domain terminology tags;
+- lexical availability.
 
-## How it’s organized (human-friendly mental model)
+This information informs planning. It does not inflect words.
 
-* **One namespace per language**, using **ISO 639-1 two-letter codes**. 
-* Inside each language, the Lexicon is split into a few **semantic domains** (files) that match real generation needs: 
+## Phase B — exact lexical binding
 
-  * **core**: “skeleton” function words needed to build any sentence (highest priority). 
-  * **people**: terms used for biographies (professions, relations, titles). 
-  * **geography**: countries/places and derived forms (adjectives, demonyms). 
-  * **science**: specialized terminology (grows over time). 
+After the `LanguagePlan` selects operations, the binder maps every lexical slot to an exact runtime lexical reference.
 
-## Why this matters operationally (readiness scoring)
+```text
+(unit_id, slot_id) → lexical_ref
+```
 
-SemantiK Architect treats Lexicon coverage as a measurable readiness signal (“Zone B”): a scanner counts words in these shards to grade whether a language is **data-ready** (from “no files” to “production-ready”). 
+Bindings are immutable and tied to the lexical artifact identity.
 
-## Typical workflows (high level)
+## Sources
 
-* **Bootstrap a new language:** start with **core** first (so basic sentences are possible), then add **people/geography** for biographies. 
-* **Grow coverage from Wikidata:** use Wikidata as the upstream source for translations and QID provenance, then store locally in the right domain shard. 
-* **Fix “missing word” issues:** add the missing term to the appropriate shard (often **people** for biographies), keeping schema-valid entries. 
+Adapters may use local copies of:
+
+- Wikidata/Wikidata Lexeme data;
+- Kristal-derived lexical projections;
+- GF dictionaries;
+- project-owned lexicons;
+- terminology packs;
+- domain dictionaries.
+
+No live service is required by the canonical runtime.
+
+## Precedence
+
+Lexical precedence must be explicit and versioned. A typical policy is:
+
+```text
+request terminology override
+  > active domain terminology pack
+  > admitted project lexicon
+  > admitted Wikidata/Lexeme projection
+  > admitted generic GF lexicon
+```
+
+## Fail closed
+
+If a required semantic concept has no admitted lexicalization for the released language/profile, generation fails. SA does not guess a synonym or silently switch languages.

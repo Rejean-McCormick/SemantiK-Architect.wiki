@@ -1,66 +1,76 @@
 # SemantiK Architect
 
-SemantiK Architect is an **independent multilingual text renderer**: it turns **structured meaning** into **encyclopedic natural language**, with a focus on scaling to the **long tail** of languages (including under-resourced ones).
+**SemantiK Architect (SA)** is a deterministic multilingual **semantic-to-human communication engine**.
 
-> Note: SemantiK Architect is **not affiliated with WMF / Abstract Wikipedia** and is **not developed in collaboration** with the Abstract Wiki team. It is the continuation/rename of “Abstract Wiki Architect” as an independent project.
+It receives **structured meaning** selected by an upstream system and turns that meaning into faithful, context-appropriate communication in a requested language.
 
----
+> **Core rule:** upstream systems decide **what must be communicated**; SemantiK Architect decides **how all of it is communicated**.
 
-## What it does
+## Canonical flow
 
-SemantiK Architect:
-- **Accepts meaning** in a structured form (e.g., *Frames* or *Ninai-style* recursive objects).
-- **Generates text** in a target language.
-- Optionally **exports a linguistic view** (e.g., Universal Dependencies / CoNLL-U) to support validation and evaluation.
+```text
+Upstream domain / Kristal / semantic source
+                  │
+                  ▼
+          CommunicationRequest
+     ┌────────────┼─────────────┐
+     │            │             │
+SemanticGraph  Obligations  CommunicationContext
+     └────────────┼─────────────┘
+                  ▼
+        CommunicationPlanner
+                  ▼
+          CommunicationPlan
+                  ▼
+      Lexical knowledge preflight
+                  ▼
+           LanguagePlanner
+                  ▼
+             LanguagePlan
+                  ▼
+          Exact lexical binding
+                  ▼
+       versioned SA ↔ GF bridge
+                  ▼
+              GF / PGF
+                  ▼
+        CommunicationResult
+         + coverage + runtime ID
+```
 
----
+## What SA owns
 
-## How it works (conceptual)
+SA owns articulation:
 
-At a high level, the system is organized into four conceptual parts:
+- grouping and segmentation;
+- bounded multi-sentence communication;
+- lists when appropriate;
+- register, formality, politeness and audience adaptation;
+- target-language construction choice;
+- lexical orchestration;
+- lowering to GF through a versioned contract;
+- semantic coverage validation;
+- deterministic runtime identity.
 
-- **Lexicon** — vocabulary (words + properties), grounded to stable identifiers when possible.
-- **Grammar** — rules for inflection and word order.
-- **Renderer** — turns the input meaning into a sentence plan and realizes it as text.
-- **Context** — tracks discourse state across sentences (e.g., reference, focus, pronouns).
+SA does **not** decide truth, relevance, priority, ethical correctness, workflow state, or which supplied facts may be discarded.
 
-To scale language coverage, SemantiK Architect uses a **tiered strategy**:
-- **Tier 1**: highest-quality grammars where available (e.g., GF/RGL-class resources).
-- **Tier 2**: curated/manual improvements and overrides.
-- **Tier 3**: automated “factory” grammars (e.g., topology/word-order driven), inspired by UD/Udiron-style approaches, to avoid missing-language dead ends.
+## Current implementation status
 
----
+The v1 core is implemented: canonical semantic model, planners, lexical preflight/binding, RuntimeSets, capability profiles, strict SA↔GF bridge, PGF boundary, coverage, SDK/CLI/HTTP surfaces, conformance tooling and release validation.
 
-## Where it stands vs related tools
+A production language is available only when its own immutable RuntimeSet is released with a real PGF grammar, bridge, lexical artifacts, capability profile and passing conformance evidence.
 
-- **Ninai**: a meaning representation / protocol. SemantiK Architect is a **renderer** that can consume it.
-- **GF**: a grammar technology. SemantiK Architect **uses/hosts** grammars as part of a larger end-to-end renderer.
-- **Udiron-style topology**: a strategy for rapid scaling via word-order/topology configuration; used as a **coverage path**.
-- **UD (Universal Dependencies)**: a cross-linguistic interface useful for **evaluation and verification** (not a replacement for generation).
+## Start here
 
-See: [[Positioning: Ninai, Udiron, GF, UD (No WMF/AW Affiliation)|Positioning-Ninai-Udiron-GF-UD-No-WMF-AW-Affiliation]]
+1. [[Product Scope|Product-Scope]]
+2. [[Architecture]]
+3. [[Canonical Semantic Model|Canonical-Semantic-Model]]
+4. [[Communication Request|Communication-Request]]
+5. [[Communication Planning|Communication-Planning]]
+6. [[Language Planning|Language-Planning]]
+7. [[SA ↔ GF Contract|SA-GF-Contract]]
+8. [[RuntimeSets]]
+9. [[Correctness & Faithfulness|Correctness-and-Faithfulness]]
+10. [[API, SDK & CLI|API-SDK-CLI]]
 
----
-
-## How to read this wiki
-
-Recommended order:
-1. [[What SemantiK Architect Is|What-SemantiK-Architect-Is]]
-2. [[Positioning: Ninai, Udiron, GF, UD (No WMF/AW Affiliation)|Positioning-Ninai-Udiron-GF-UD-No-WMF-AW-Affiliation]]
-3. [[Conceptual Flow: Meaning → Text|Conceptual-Flow-Meaning-to-Text]]
-4. Components: [[Lexicon]] → [[Grammar]] → [[Renderer]] → [[Context]]
-5. [[Language Coverage Strategy (Tiers)|Language-Coverage-Strategy-Tiers]]
-6. [[Correctness & Verifiability (Gold Standards, UD Export, Judge)|Correctness-and-Verifiability-Gold-Standards-UD-Export-Judge]]
-7. Using pages: [[Inputs: Frames|Inputs-Frames]] / [[Inputs: Ninai|Inputs-Ninai]] / [[Outputs: Text|Outputs-Text]] / [[Outputs: UD|Outputs-UD]]
-
-Project pages:
-- [[Roadmap]], [[Changelog]], [[Decisions]], [[Glossary]]
-
----
-
-## What this wiki is (and is not)
-
-- **This wiki is** a high-level explanation of what SemantiK Architect is, how it fits in its ecosystem, and how the main concepts connect.
-- **This wiki is not** a full technical manual (setup scripts, build internals, exhaustive API reference). Those belong in minimal “Developer Notes” pages and/or repository docs.
-
-If you’re here to implement or integrate quickly, start at: [[API Overview|API-Overview]] and [[Repo Map|Repo-Map]].
+For language work, go directly to [[Add a Language|Add-a-Language]] and [[Language Profiles & Conformance|Language-Profiles-and-Conformance]].

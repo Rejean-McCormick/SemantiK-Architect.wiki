@@ -1,0 +1,166 @@
+{
+  "wiki": "SemantiK Architect v1",
+  "file_count": 32,
+  "files": [
+    {
+      "file": ".gitignore",
+      "bytes": 20,
+      "sha256": "2bdfdb216230559f36faf46907142b8afd478401150f810e1ddaf9a4fdcc656c"
+    },
+    {
+      "file": "API-SDK-CLI.md",
+      "bytes": 1582,
+      "sha256": "7431de9f70faa6bb4afa55836d16d8be893de05e3e9391b0895c4c42d583dc4e"
+    },
+    {
+      "file": "Add-a-Language.md",
+      "bytes": 1808,
+      "sha256": "7b98afc755cacb8711ef060ad421970f63677d261dfaf5e6ac7078d2a73bc03e"
+    },
+    {
+      "file": "Architecture.md",
+      "bytes": 1841,
+      "sha256": "10e609950b13ff7f91250c864b8ded28ec11b7a645d964082e5fb656426d3d3e"
+    },
+    {
+      "file": "Canonical-Semantic-Model.md",
+      "bytes": 2269,
+      "sha256": "c52d28dc4fb8aa5c54ce716813c85f9f5981cc924b7f24150fce6d5540ba1294"
+    },
+    {
+      "file": "Changelog.md",
+      "bytes": 810,
+      "sha256": "530de051a89a7b5a67e5569e1eb6255632dc0a1329f3488b1a2d5661a7fcf3c4"
+    },
+    {
+      "file": "Communication-Planning.md",
+      "bytes": 1471,
+      "sha256": "0cb028fa2df822e01b921e2edb22024556f42fb5ffcd6127a78c538a2f2da019"
+    },
+    {
+      "file": "Communication-Request.md",
+      "bytes": 2576,
+      "sha256": "df62dab8bd9bcda300370ddb606e9e08545e8a88afe59e79c64eba8edea90676"
+    },
+    {
+      "file": "Correctness-and-Faithfulness.md",
+      "bytes": 1740,
+      "sha256": "16e028d162ad8218a0fb1be098da443eb4e718b4abec5e8861a0c5d9e0a8391e"
+    },
+    {
+      "file": "Decisions.md",
+      "bytes": 1498,
+      "sha256": "c0855b1d06ae17771e09d7067148abf216ce1409d4c96ba69e9083200cae7f1d"
+    },
+    {
+      "file": "Development-Guardrails.md",
+      "bytes": 1263,
+      "sha256": "ccdd5d3f2e889cf66d9748c8bc5da93d03c46ec2fb8f75854a07fbcdb840d5d1"
+    },
+    {
+      "file": "Errors-and-Troubleshooting.md",
+      "bytes": 2028,
+      "sha256": "b6acd245623938f162bc6122500644a0ac0d75c2d960a67eb628016976127355"
+    },
+    {
+      "file": "Examples.md",
+      "bytes": 1721,
+      "sha256": "c922851bb11542ddb1af3c4f2f2d495baac7e24dbd3977b96a3c61744fa94b2a"
+    },
+    {
+      "file": "GF-Ecosystem.md",
+      "bytes": 2896,
+      "sha256": "8823ca94c1d7ecad458c993782e0047506d4e7fa40d8c148e0b41d60df8e218a"
+    },
+    {
+      "file": "Glossary.md",
+      "bytes": 2968,
+      "sha256": "c896c8f2c8417fdbc4bc2889d5d36469f607bf86953bb89ff2a383258c222642"
+    },
+    {
+      "file": "HTTP-API.md",
+      "bytes": 1035,
+      "sha256": "12b0fe8650da0a8dd86ed51dc623ea1fe6c0c511d45b4bdc0f68cf3066106f98"
+    },
+    {
+      "file": "Home.md",
+      "bytes": 2883,
+      "sha256": "dedb4425c36c75e3d62cab0b20edf2ebc59d914d7569032a290cad467776ba38"
+    },
+    {
+      "file": "Implementation-Status.md",
+      "bytes": 1638,
+      "sha256": "acc4585b9f4791b9d079113fe829810720a3dddfdca0dcf7acb72e6298813ee1"
+    },
+    {
+      "file": "Integrations.md",
+      "bytes": 2093,
+      "sha256": "6e35719b3b59670c51591225b72bac36cd6dea98942c83762f7927a8af4f0133"
+    },
+    {
+      "file": "Language-Planning.md",
+      "bytes": 1967,
+      "sha256": "9e307d7764d3fdba31775a25da6c49ce372a650c8ea22b8ee0d077a742ddbc4b"
+    },
+    {
+      "file": "Language-Profiles-and-Conformance.md",
+      "bytes": 1649,
+      "sha256": "6e9aa48cf5d6a80c860295e8fdd5ab891cf3669060ec6f193d16c4996275dca9"
+    },
+    {
+      "file": "Lexicon.md",
+      "bytes": 1564,
+      "sha256": "09a6d204205054eb72135e220acc3fcc7b621a84057656e4e54c647d7f6ca2ff"
+    },
+    {
+      "file": "Operations-and-Release.md",
+      "bytes": 1414,
+      "sha256": "7cc7598f4e8ec92b3af647d8fc91428b8a0adec5a8067bf0ba88fb925bb95030"
+    },
+    {
+      "file": "Product-Scope.md",
+      "bytes": 2622,
+      "sha256": "f26816f6edd03ca7db82864b9f2e1ef27309556f2d811a64eec4b022698ed135"
+    },
+    {
+      "file": "Repository-Map.md",
+      "bytes": 1756,
+      "sha256": "0f0fef2f91d49fd96d03ae8567c224b5ae1596c7e02d276e4b228fd54fe8475b"
+    },
+    {
+      "file": "Roadmap.md",
+      "bytes": 1417,
+      "sha256": "8db6c887219b34817fbd4430a688237b93df9294aec3274bf57580f0b3a3a54a"
+    },
+    {
+      "file": "RuntimeSets.md",
+      "bytes": 1662,
+      "sha256": "d5f80dc3c242bf6d8e42a8485e9d3cb97375a92530c4cd9f0e33bd9b83ed578f"
+    },
+    {
+      "file": "SA-GF-Contract.md",
+      "bytes": 2053,
+      "sha256": "da67457737e84a966867264cc195657ba22aa4772b1459d6dbfff611be7aa364"
+    },
+    {
+      "file": "Setup-and-Quickstart.md",
+      "bytes": 1341,
+      "sha256": "9952643dca65792926bb0fc8dad4c69485bc40da09151886e73999161f0d622b"
+    },
+    {
+      "file": "Translation-and-Multilingual-Use.md",
+      "bytes": 1391,
+      "sha256": "4bfe6ed95fe85baf1d5eb7bf86f52945364b0d8f4d8bf34b7a06192595cdbdc4"
+    },
+    {
+      "file": "_Footer.md",
+      "bytes": 143,
+      "sha256": "7beb5af0895c62ca8a46f5247e069ba187868e0c5d7c5919713e034f75e32fe1"
+    },
+    {
+      "file": "_Sidebar.md",
+      "bytes": 1175,
+      "sha256": "1fe1d825cb6076f3a1c6d6da12ad728d25fc47e28ce11d8083f15a85eb240295"
+    }
+  ]
+}

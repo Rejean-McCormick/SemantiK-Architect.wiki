@@ -1,41 +1,52 @@
-# Roadmap — SemantiK Architect
+# Roadmap
 
-> Formerly “Abstract Wiki Architect”. SemantiK Architect is **independent** and **not affiliated with WMF / Abstract Wiki**.
+The SA v1 core architecture and canonical pipeline are implemented. The next work is predominantly **release/integration work**, not creation of a second core.
 
-## Guiding principles
-- **Deterministic by default**: normal builds and runtime operation do not rely on automated LLM calls.
-- **Human-in-the-loop for hard repairs**: any AI assistance (if enabled) is interactive and reviewable, not an unattended build hook.
-- **Quality is enforceable**: improvements must be measurable and protected against regressions (Gold Standard + gating).
+## Immediate milestone — first real released language RuntimeSet
 
----
+Take a mature GF language (Albanian is a natural current candidate) through the complete SA gate:
 
-## Near-term (Wiki v1 scope)
+```text
+real PGF
++ v1 SA↔GF bridge
++ lexical artifact
++ capability profile
++ conformance suite
++ passing evidence
+→ RELEASED RuntimeSet
+```
 
-### 1) Product clarity + documentation stabilization
-- Publish the **short GitHub Wiki** (Home, Positioning, How it Works, Quality, Using, Dev Notes, Project).
-- Align wording across pages on AI usage and determinism (remove contradictions, mark “target contract” vs “current behavior”).
-- Normalize naming (“SemantiK Architect”) across UI/docs/repo, and clearly label legacy repo paths/names where they still exist.
+Then execute a real end-to-end semantic communication through SA and the concrete GF language.
 
-### 2) Language onboarding (reliable first pass)
-- Make “Add a language” consistently result in a **runnable** language (minimum lexicon seed + basic grammar selection).
-- Keep the **Everything Matrix** as the single discovery/health registry that drives the language strategy (tier selection, readiness signals).
+## Product integration milestones
 
-### 3) Verifiability baseline
-- Establish a **Gold Standard** set for high-signal sentence types and keep gating behavior stable and documented.
-- Keep **UD export** usable as a validation surface where applicable.
+Build product-specific ACLs when upstream contracts are explicit:
 
----
+- Kristal semantic/epistemic projection;
+- Orgo task/workflow communication;
+- eThikos structured thought/argument articulation;
+- KeenKonnect/Konnaxion multilingual system communication.
 
-## Execution order (implementation roadmap, simplified)
-1. **Foundation**: naming cleanup, configuration cleanup, and a clear “language strategy” registry model.
-2. **Deterministic adapters**: stable input adapters (Frames + Ninai) and stable validation/export surfaces (e.g., UD).
-3. **Core generation coverage**: ensure Tier 3/fallback coverage is reliable; integrate tier selection cleanly.
-4. **Context support**: enable multi-sentence coherence in a controlled, testable way.
-5. **Optional AI tools**: keep AI-assisted workflows out of the default build path; improve evaluation tooling and developer experience.
+## Language scaling
 
----
+Once the first profile is proven end-to-end, scaling is primarily:
 
-## Later (v2 — explicitly out of “simple wiki” scope)
-- **Learned micro-planning**: optional pre-render rewriting for style variation (tone, synonym choice) before deterministic rendering.
-- **Richer discourse planning**: broader context control beyond basic reference/pronouns.
-- **Expanded validation**: broader gold standards, stronger automated regression analysis, and clearer quality dashboards.
+```text
+GF language development
+→ artifact build
+→ SA conformance
+→ RuntimeSet release
+```
+
+not modification of shared planning code.
+
+## Later extensions
+
+Only add these when justified by concrete requirements:
+
+- richer discourse/anaphora strategies;
+- additional SA↔GF operations;
+- richer locale artifacts;
+- more capability profiles;
+- additional lexical source adapters;
+- alternate realizers as explicit adapters (never silent replacements).
