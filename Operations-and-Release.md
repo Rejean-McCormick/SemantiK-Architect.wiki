@@ -1,5 +1,30 @@
 # Operations & Release
 
+## Snapshot verification — 2026-12-08
+
+`PYTHONPATH=src python -m pytest -q` in an isolated Linux copy passed **144 tests**. This is the supplied source suite, not proof of a deployed GF/PGF service, all target-language coverage or a complete producer/consumer chain. Keep runtime and linguistic qualification separate.
+
+## Release inputs and deliberate non-goals
+
+> Source: `docs/22_IMPLEMENTATION_STATUS.md`. The scope, version and qualification limits of the cited source apply; the cited section reports prior owner evidence; the independent rerun, where applicable, is described separately.
+
+### External release inputs
+
+A production render requires an admitted RuntimeSet containing real release artifacts:
+
+1. a PGF grammar artifact exposing the functions referenced by its bridge specification;
+2. an `sa-gf-bridge-*` artifact for the exact SA↔GF contract version;
+3. one or more lexical artifacts;
+4. a capability manifest;
+5. one hashed capability-profile artifact for every released profile;
+6. passing, hashed conformance evidence.
+
+Language development remains outside SA. A language becomes callable only after its exact artifacts pass the SA profile release gate.
+
+### Deliberately absent
+
+The repository contains no family grammar engine, safe-mode renderer, alternate pseudo-grammar, language fallback, raw-text understanding engine, business-state store, or article-generation pipeline.
+
 ## Repository validation
 
 The repository includes validation tooling for:

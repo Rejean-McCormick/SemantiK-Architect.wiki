@@ -45,3 +45,26 @@ It does **not** contain:
 - final language-specific sentence structure.
 
 Those decisions belong to [[Language Planning|Language-Planning]].
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Canonical planning contract.
+
+### Forbidden planning decisions
+
+SA MUST NOT:
+
+- rank tasks unless ranking is supplied;
+- infer urgency from wording;
+- omit “less important” content;
+- convert uncertain content into fact;
+- decide which side of an ethical argument is better;
+- fabricate a missing deadline/contact/value;
+- use external hidden knowledge to enrich domain facts;
+- summarize by deletion unless the caller explicitly supplies a different obligation set for a summarization use case.
+
+### Bounded communication vs. long-form authorship
+
+SA may create several sentences and lists needed to discharge a bounded request. It does not perform open-ended editorial selection, chapter planning, article synthesis or narrative research.
+
+Source du dépôt : `docs/04_COMMUNICATION_SEMANTICS_LOCK.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

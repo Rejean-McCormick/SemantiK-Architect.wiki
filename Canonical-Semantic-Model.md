@@ -91,3 +91,43 @@ local-concept:repair
 ```
 
 Wikidata is important, but it is not the only identity namespace.
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Architecture lock, not implementation certification.
+
+### Canonical aggregate: CommunicationRequest
+
+A request contains exactly these conceptual components:
+
+```text
+CommunicationRequest
+  request_schema_version
+  semantic_graph
+  obligations
+  communication_context
+  presentation_constraints
+  requested_capability_profile
+  runtime_selector (optional/policy-controlled)
+  operational metadata (deadline/request id; non-semantic)
+```
+
+### SupportingSemanticContext
+
+Some information is needed to communicate correctly but is not itself required to appear as a surface claim.
+
+Examples:
+
+- grammatical gender/class metadata;
+- lexical sense hints;
+- valency/government metadata;
+- pronunciation/transliteration preferences;
+- entity type/class information used for lexical choice;
+- discourse history supplied for anaphora;
+- epistemic metadata not designated for explicit verbalization.
+
+This supporting context MUST be distinguishable from obligations. SA MUST NOT silently promote supporting metadata into a new domain claim.
+
+For Kristal v6 projections, `record_role`, `valuations[]`, `applicability`, and `actionability` are supporting context by default. Their presence or magnitude MUST NOT change the obligation set. An upstream ACL/projection must explicitly select the assertion and map the communicative force.
+
+Source du dépôt : `docs/03_DOMAIN_MODEL_LOCK.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

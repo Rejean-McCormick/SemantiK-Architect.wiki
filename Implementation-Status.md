@@ -1,5 +1,14 @@
 # Implementation Status
 
+> **December 7, 2026 update:** SemantiK Architect 1.3.0-alpha.2 retains its typed v6 communication lane. UNESCO candidate probing and Branch 04 handoffs do not establish production multilingual qualification. See [Language Handoff and UNESCO Candidates](Language-Handoff-and-UNESCO-Candidates). Dated evidence below retains its original scope.
+
+## October 27, 2026 — source-verified update
+
+The older sections below are retained for context; read the current code-backed checkpoint: [Source-verified code status — October 27, 2026](Code-Status-2026-10-27).
+
+**Version 1.3.0-alpha.2 adds MathKristal Formula IR projection and Informath integration paths, but has no production Informath RuntimeSet or silent fallback.**
+
+
 ## Implemented in SA v1 core
 
 - canonical semantic graph and typed values;

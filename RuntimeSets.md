@@ -4,6 +4,40 @@ A `RuntimeSet` is the immutable artifact composition used for one render request
 
 It exists to make multilingual generation reproducible, offline-capable and scalable without duplicating shared resources for every language.
 
+## Candidate runtime interface
+
+> Source: `docs/reference/MULTILINGUAL_CANDIDATE_MATRIX.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### API
+
+```python
+from semantik_architect.conformance import CandidateMatrixConformance
+
+report = CandidateMatrixConformance().run([
+    {
+        "candidate_root": "state/candidates/Fre/semantik-core-fr-lab-1",
+        "runtime_set_id": "semantik-core-fr-lab-1",
+        "metadata": {"rgl_code": "Fre"},
+    },
+    {
+        "candidate_root": "state/candidates/Eng/semantik-core-en-lab-1",
+        "runtime_set_id": "semantik-core-en-lab-1",
+        "metadata": {"rgl_code": "Eng"},
+    },
+])
+```
+
+For each suite case the matrix records:
+
+- pass/fail;
+- realized `plain_text`;
+- the SA↔GF operation IDs selected by the validated `LanguagePlan`;
+- a deterministic error string when the case fails.
+
+### Release semantics
+
+A matrix `PASS` is development evidence only. It is **not** equivalent to `RELEASED` under the Language Conformance Lock. Production release still requires all release gates, immutable evidence pinning and an admitted RuntimeSet.
+
 ## Composition
 
 ```text

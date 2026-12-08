@@ -14,11 +14,15 @@ The core can validate requests and inspect configuration without a language Runt
 python -m pip install -e . --no-build-isolation
 ```
 
-Or install the built wheel:
+Or build and install a wheel for the **actual version declared by this snapshot** (`pyproject.toml`: `1.3.0a2`):
 
 ```bash
-python -m pip install semantik_architect-1.0.0-py3-none-any.whl
+python -m pip wheel . --no-deps --wheel-dir dist
+python -m pip install dist/semantik_architect-1.3.0a2-py3-none-any.whl
 ```
+
+Use the wheel filename that was actually generated. The old `1.0.0` wheel
+example referred to an earlier version; do not use it as the current release.
 
 GF support is an optional package extra/environment dependency where available.
 

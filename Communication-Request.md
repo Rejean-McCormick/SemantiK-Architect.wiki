@@ -1,5 +1,19 @@
 # Communication Request
 
+## Snapshot contract reference
+
+[Contract shapes in the snapshot](Snapshot-Contract-Reference). Shapes do not prove linguistic correctness, runtime coverage or actual availability of a language.
+
+**Snapshot references:** `schemas/communication_request.schema.json`, `schemas/communication_result.schema.json`, `schemas/capability_profile.schema.json`, `schemas/error_envelope.schema.json`.
+
+
+## Spek private handoff: reuse the canonical request validator
+
+The private Spek package is `spek.private-editorial-handoff/1.0`. `tools/verify_spek_handoff.py` reuses `CommunicationRequest.from_dict` and `RequestValidator` to check the existing requests. It introduces no incompatible `CommunicationRequest/1.0` extension. A private editorial handoff must not be treated as a newly adopted public request schema or publication authorization.
+
+**Snapshot references:** `docs/24_SPEK_HANDOFF_PRIVATE_CONTRACT.md`, `tools/verify_spek_handoff.py`, `schemas/communication_request.schema.json`.
+
+
 `CommunicationRequest` is the canonical public input aggregate.
 
 ## Shape

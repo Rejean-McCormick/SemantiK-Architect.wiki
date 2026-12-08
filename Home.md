@@ -1,10 +1,22 @@
 # SemantiK Architect
 
+> **December 7, 2026 snapshot update.** SemantiK Architect 1.3.0-alpha.2 retains its typed v6 communication lane. UNESCO candidate probing and Branch 04 handoffs do not establish production multilingual qualification.
+
+- [Language Handoff and UNESCO Candidates](Language-Handoff-and-UNESCO-Candidates)
+- [Architecture multilingue cible](Architecture-multilingue-cible)
+
+**Historical source-verified baseline (October 27, 2026):** Version 1.3.0-alpha.2 adds MathKristal Formula IR projection and Informath integration paths, but has no production Informath RuntimeSet or silent fallback. See [Source-verified code status — October 27, 2026](Code-Status-2026-10-27) for source evidence and limitations.
+
+
 **SemantiK Architect (SA)** is a deterministic multilingual **semantic-to-human communication engine**.
 
 It receives **structured meaning** selected by an upstream system and turns that meaning into faithful, context-appropriate communication in a requested language.
 
 > **Core rule:** upstream systems decide **what must be communicated**; SemantiK Architect decides **how all of it is communicated**.
+
+## Architecture reading path
+
+[Runtime architecture](Architecture) · [SA–GF contract](SA-GF-Contract) · [Integrations](Integrations)
 
 ## Canonical flow
 
@@ -74,3 +86,7 @@ A production language is available only when its own immutable RuntimeSet is rel
 10. [[API, SDK & CLI|API-SDK-CLI]]
 
 For language work, go directly to [[Add a Language|Add-a-Language]] and [[Language Profiles & Conformance|Language-Profiles-and-Conformance]].
+
+## Contrôle des intégrations (27 octobre 2026)
+
+Voir [[Integration-Verification-2026-10-27]] pour les versions et frontières des dépôts satellites, avec preuves et limites.

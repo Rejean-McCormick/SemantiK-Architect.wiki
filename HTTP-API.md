@@ -1,37 +1,36 @@
-# HTTP API
+# HTTP API — reference transport
 
-The built-in HTTP surface is intentionally minimal. It is a transport adapter over the same application use cases used by the SDK and CLI.
+The built-in `ThreadingHTTPServer` defaults to `127.0.0.1:8765`. It is a thin local adapter over `SemantikArchitect.from_runtime_root`, not a production gateway. Keep it on loopback; an external deployment must establish its own authentication, authorization, request limits and logging policy.
 
-## Endpoints
+## Routes
 
-### `GET /health`
+| Method | Path | Result |
+|---|---|---|
+| GET | `/health` | HTTP 200, `status: ok`: process liveness only |
+| GET | `/ready` | HTTP 200 `ready` if at least one runtime validates, otherwise 503 `not_ready`; includes `runtime_sets` reports |
+| GET | `/v1/capabilities` | Application capability data |
+| POST | `/v1/validate-request` | Validate supplied canonical request JSON |
+| POST | `/v1/explain` | Planning and runtime diagnostics |
+| POST | `/v1/render` | Application communication result |
 
-Process liveness.
+There are no candidate-preview, Defluens, math-projection or conformance HTTP endpoints in this handler. Use the corresponding CLI operations in [API, SDK & CLI](API-SDK-CLI). A ready response is not a proof that every requested language and capability is supported. Select and validate the exact RuntimeSet and profile.
 
-### `GET /ready`
+## Status and failure behavior
 
-Runtime readiness. A deployment is ready when at least one configured RuntimeSet validates successfully.
+- Unknown route: 404 `error: not_found` (POST first parses the body).
+- `SemantikArchitectError`: HTTP 422 and the application error envelope.
+- Other request failures: HTTP 400, schema `1.0`, `SA-REQ-001`, category `REQUEST_INVALID`, stage `validation`, `retryable: false`.
+- A result returned by the application is sent with HTTP 200; the caller must still examine its application status, coverage and source references.
 
-### `GET /v1/capabilities`
+The generic handler currently derives `message_safe` from `str(exc)`; this is not evidence that every exception is safe to expose to an untrusted network. Do not publish raw diagnostic bodies containing private source material.
 
-Lists available RuntimeSets/language-profile capability data.
+## Local check
 
-### `POST /v1/validate-request`
+```bash
+semantik-architect --runtime-root runtime serve --host 127.0.0.1 --port 8765
+curl http://127.0.0.1:8765/health
+curl http://127.0.0.1:8765/ready
+curl http://127.0.0.1:8765/v1/capabilities
+```
 
-Validates a canonical request without performing grammatical realization.
-
-### `POST /v1/explain`
-
-Returns planning/runtime diagnostics.
-
-### `POST /v1/render`
-
-Executes the canonical semantic-to-language pipeline.
-
-## Error behavior
-
-Semantic/application failures are returned as the stable SA error envelope. Malformed transport/input errors are mapped to `SA-REQ-001`.
-
-## Production note
-
-The built-in server is a thin reference transport. Production deployment may place SA behind another service host or gateway as long as the canonical application contracts remain unchanged.
+Source: `src/semantik_architect/adapters/inbound/http/server.py`. Static route and response inspection, not a server qualification.

@@ -1,5 +1,39 @@
 # Product Scope
 
+## Implemented core and deliberate exclusions
+
+> Source: `docs/22_IMPLEMENTATION_STATUS.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Implemented canonical pipeline
+
+The repository contains executable implementations for:
+
+- immutable canonical semantic graph values, statements, obligations, context and constraints;
+- `CommunicationRequest` parsing/validation and stable application errors;
+- language-neutral `CommunicationPlanner`;
+- lexical knowledge preflight and exact lexical binding;
+- target-language `LanguagePlan` / `RealizationUnit` planning with no language-code branches in core;
+- explicit planner-support hints for extensible predicates;
+- obligation and semantic-reference coverage validation;
+- strict SA↔GF bridge realization through immutable bridge specifications;
+- strict consumption of semantic lexical slots and communicatively relevant features at the bridge boundary;
+- PGF runtime loading/linearization;
+- immutable filesystem RuntimeSet catalog, artifact hashes, SA-version compatibility and explicit activation;
+- released language/profile gates and hashed capability-profile artifacts;
+- conformance-evidence hashing and release validation;
+- deterministic output assembly and result identity;
+- required opening/closing discourse operations;
+- local deterministic lexical artifacts plus offline Wikidata Lexeme parsing utilities;
+- explicit fail-closed lexical-source precedence with Wikidata as generic lexical knowledge authority and GF generic lexicons as binding fallback;
+- source/sense provenance carried through lexical preflight and exact binding;
+- Python SDK, CLI, minimal HTTP adapter, health/readiness and output projections;
+- conformance harness, reusable multilingual candidate-matrix runner with fail-closed per-language candidate `extension_capabilities`, and release validator;
+- architecture, contract, integration and failure-path tests.
+
+### Deliberately absent
+
+The repository contains no family grammar engine, safe-mode renderer, alternate pseudo-grammar, language fallback, raw-text understanding engine, business-state store, or article-generation pipeline.
+
 ## Product definition
 
 SemantiK Architect transforms **structured semantic information selected by an upstream authority** into faithful, context-appropriate, multilingual human communication.

@@ -1,5 +1,7 @@
 # Language Profiles & Conformance
 
+> **December 7, 2026 update:** SemantiK Architect 1.3.0-alpha.2 retains its typed v6 communication lane. UNESCO candidate probing and Branch 04 handoffs do not establish production multilingual qualification. See [Language Handoff and UNESCO Candidates](Language-Handoff-and-UNESCO-Candidates). Dated evidence below retains its original scope.
+
 SA releases **language/profile pairs**, not vague claims that a language is “supported”.
 
 ## Capability profile

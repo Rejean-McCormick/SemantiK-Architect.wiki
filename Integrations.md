@@ -1,6 +1,22 @@
 # Integrations
 
+## Communication contract pin — verified against owner bytes (V11)
+
+The supplied Konstellation `contracts/upstream/communication_request.schema.json` and `communication_result.schema.json` match the corresponding SemantiK Architect `schemas/` files **byte for byte (2/2 SHA-256 matches)**. Both are version 1.0 communication schemas. This confirms the two declared schema copies, not the execution of a live realization service, validation of all payloads, language coverage, or a generic v11 ACL. Keep native semantic identity and derived communication separate; recheck the exact upstream files when updating a pin.
+
+> **December 7, 2026 update:** SemantiK Architect 1.3.0-alpha.2 retains its typed v6 communication lane. UNESCO candidate probing and Branch 04 handoffs do not establish production multilingual qualification. See [Language Handoff and UNESCO Candidates](Language-Handoff-and-UNESCO-Candidates). Dated evidence below retains its original scope.
+
 SemantiK Architect is designed as a transversal communication component. Integration does not transfer domain ownership to SA.
+
+## Spek / Orchestrator / diK handoff boundaries
+
+- Spek sends the explicit `spek.private-editorial-handoff/1.0` package with typed existing `CommunicationRequest/1.0` files. `tools/verify_spek_handoff.py` uses `CommunicationRequest.from_dict` and `RequestValidator` to check file SHA-256, obligation sources, communicative force, block forms and language. It does not certify GF operation availability or publish a wiki.
+- SA owns communication correctness; Orchestrator owns release sequencing. The shared Konstellation Light contract was reported byte-identical across three snapshots in the Branch 04 source check, not runtime-qualified.
+- The established v6 portable ACL is separate from the strict v11 canonical graph. A new generic v11 adapter requires explicit owner adoption; UNESCO candidate probing is not that adoption.
+
+A failed verification must remain a failed handoff; the editor, not SA, owns the choice of facts and rhetorical relationships.
+
+**Source basis (7 December snapshot):** `SemantiK_Architect/docs/24_SPEK_HANDOFF_PRIVATE_CONTRACT.md`; `SemantiK_Architect/docs/26_BRANCH04_LANGUAGE_HANDOFF.md`; `SemantiK_Architect/tools/verify_spek_handoff.py`. Source inspection only; no fresh test run.
 
 ## Kristal
 
