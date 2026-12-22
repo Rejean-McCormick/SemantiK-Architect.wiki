@@ -1,3 +1,7 @@
+<!-- koa-sentient-linguistic-20261221:begin -->
+> **Orientation linguistique (21 décembre 2026, candidate).** Connaissance vers langage : structure CommunicationRequest, planification et liaison lexicale, délégation GF/MathCore/Informath. Ne possède pas la compréhension SenTient. Voir [[SenTient-et-ressources-linguistiques]] pour la cible, les limites et les routes vers les sources propriétaires.
+<!-- koa-sentient-linguistic-20261221:end -->
+
 # Lexicon
 
 Lexical resolution is split into two phases because construction choice may depend on lexical properties, while morphology remains GF's responsibility.
