@@ -1,5 +1,9 @@
 # Implementation Status
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** Use the exact runtime_set_id and full pipeline lock SHA-256 and locate installed matches first. Candidate packaging is not an automatic RuntimeSet production admission, activation or general language qualification. The published RuntimeSets have bounded admitted operations. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 > **December 7, 2026 update:** SemantiK Architect 1.3.0-alpha.2 retains its typed v6 communication lane. UNESCO candidate probing and Branch 04 handoffs do not establish production multilingual qualification. See [Language Handoff and UNESCO Candidates](Language-Handoff-and-UNESCO-Candidates). Dated evidence below retains its original scope.
 
 ## October 27, 2026 — source-verified update

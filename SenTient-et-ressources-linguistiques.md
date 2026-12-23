@@ -1,5 +1,9 @@
 # SemantiK-Architect — SenTient et les ressources linguistiques
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** SemantiK owns knowledge-to-language structuring and realization orchestration, not SenTient understanding or diK lexical identities. The new lexical patrimony note is a navigation/candidate plan, not execution of a new runtime. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 **Cible candidate — 21 décembre 2026.** Connaissance vers langage : structure CommunicationRequest, planification et liaison lexicale, délégation GF/MathCore/Informath. Ne possède pas la compréhension SenTient.
 
 ## État actuel

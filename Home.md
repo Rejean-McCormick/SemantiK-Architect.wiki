@@ -4,6 +4,12 @@
 
 # SemantiK Architect
 
+<!-- koa-wiki-source-review-20261223:begin -->
+> **Source review — 23 December 2026.** The 23 December owner documentation records two separate public distributions: 41 candidate GF compositions and three existing RELEASED French Konstellation RuntimeSets.
+>
+> **Version/scope: ** 1.3.0-alpha.2; distinct published RuntimeSets and GF candidates. See [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23) for sources, limitations and dated evidence.
+<!-- koa-wiki-source-review-20261223:end -->
+
 > **December 7, 2026 snapshot update.** SemantiK Architect 1.3.0-alpha.2 retains its typed v6 communication lane. UNESCO candidate probing and Branch 04 handoffs do not establish production multilingual qualification.
 
 - [Language Handoff and UNESCO Candidates](Language-Handoff-and-UNESCO-Candidates)

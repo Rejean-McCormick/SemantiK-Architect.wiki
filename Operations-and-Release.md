@@ -1,5 +1,9 @@
 # Operations & Release
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** The separate RuntimeSet release contains konstellation-fr-1, konstellation-fr-2 and konstellation-fr-3 (all RELEASED manifests, KonstellationFre), preserving original locked PGFs; no grammar rebuild was performed. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 ## Snapshot verification — 2026-12-08
 
 `PYTHONPATH=src python -m pytest -q` in an isolated Linux copy passed **144 tests**. This is the supplied source suite, not proof of a deployed GF/PGF service, all target-language coverage or a complete producer/consumer chain. Keep runtime and linguistic qualification separate.

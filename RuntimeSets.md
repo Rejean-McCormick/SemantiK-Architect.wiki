@@ -1,5 +1,9 @@
 # RuntimeSets
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** The GF candidate prerelease includes 41 distinct existing candidates and 246 original locked files, with manifest/registry/checksums. The owner inventory counted 44 locked compositions across 52 locations: 41 packaged, two already distributed-input candidates and one simulated fixture excluded. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 A `RuntimeSet` is the immutable artifact composition used for one render request.
 
 It exists to make multilingual generation reproducible, offline-capable and scalable without duplicating shared resources for every language.
